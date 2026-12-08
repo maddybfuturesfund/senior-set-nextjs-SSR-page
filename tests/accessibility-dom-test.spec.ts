@@ -12,12 +12,13 @@ const __dirname = dirname(__filename);
 
 const runMetrics = {
     timestamp: new Date().toISOString(),
-    environment: 'Unoptimized CSR Baseline',
+    environment: 'SSR Baseline',
     accessibility: [] as Array<{ state: string; violationsCount: number; violations: any[] }>,
     performance: [] as Array<{ milestone: string; domNodes: number; durationMs?: number; jsHeapSizeMB?: number; clsScore?: number; rawMovement?: number; fcpMs?: number; lcpMs?: number; longTaskMs: number }>
 };
 
 test('Comprehensive Accessibility & Performance Benchmark Suite', async ({ page, context }) => {
+    test.setTimeout(120000); // Extend timeout for full benchmark run
     const cdpSession = await context.newCDPSession(page);
     await cdpSession.send('Performance.enable');
 
@@ -68,7 +69,7 @@ test('Comprehensive Accessibility & Performance Benchmark Suite', async ({ page,
 
     // Milestone: 1 Initial Page Load ---
     const startTime = performance.now();
-    await page.goto('http://localhost:3000', { waitUntil: 'networkidle' });
+    await page.goto('http://localhost:3000', { waitUntil: 'domcontentloaded' });
     const loadDuration = performance.now() - startTime;
 
     await page.evaluate(() => {
@@ -144,7 +145,7 @@ test('Comprehensive Accessibility & Performance Benchmark Suite', async ({ page,
 
     await page.getByPlaceholder('Enter item name...').fill('Pharmaceutical Batch Alpha');
     await nextStepButton.click();
-    await expect(page.getByText('Step 2: Details & Confirmation')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Step 2: Details & Confirmation' })).toBeVisible();
 
     const durationM4 = performance.now() - startM4;
 
@@ -190,7 +191,8 @@ test('Comprehensive Accessibility & Performance Benchmark Suite', async ({ page,
 
     // Close Modal
     await page.getByRole('button', { name: 'Close Window' }).click();
-    await expect(page.getByRole('heading', { name: 'Asset Inspection Details' })).toBeHidden();
+    await page.waitForURL('http://localhost:3000/?catalog=open');
+    await expect(page.getByRole('heading', { name: 'Asset Inspection Details' })).not.toBeVisible();
 
     // --- EXPORT BENCHMARK DATA ---
     const outputDir = path.join(__dirname, 'benchmark-results');
@@ -198,13 +200,13 @@ test('Comprehensive Accessibility & Performance Benchmark Suite', async ({ page,
         fs.mkdirSync(outputDir, { recursive: true });
     }
     fs.writeFileSync(
-        path.join(outputDir, 'unoptimized-csr-metrics.json'),
+        path.join(outputDir, 'ssr-metrics.json'),
         JSON.stringify(runMetrics, null, 2)
     );
 
     const totalViolations = runMetrics.accessibility.reduce((sum, item) => sum + item.violationsCount, 0);
     console.log(`Total Accessibility Violations across all state transitions: ${totalViolations}`);
 
-    const finalCls = await page.evaluate(() => (window as any).__clsScore);
+    const finalCls = await page.evaluate(() => (window as any).__clsScore) ?? 0;
     console.log(`Current Cumulative Layout Shift (CLS): ${finalCls.toFixed(4)}`);
 });

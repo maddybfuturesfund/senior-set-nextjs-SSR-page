@@ -17,8 +17,9 @@ let catalogData = Array.from({ length: 500 }, (_, i) => ({
   stock: Math.floor(Math.random() * 1000)
 }));
 
-async function DashboardContent({ searchParams }: { searchParams: Promise<{ inspect?: string, step?: string, itemName?: string, wizard?: string }> }) {
+async function DashboardContent({ searchParams }: { searchParams: Promise<{ catalog?: string, inspect?: string, step?: string, itemName?: string, wizard?: string }> }) {
   const params = await searchParams;
+  const isCatalogOpen = params?.catalog === 'open' || Boolean(params?.inspect);
   const inspectId = params?.inspect ? parseInt(params.inspect, 10) : null;
   const selectedItem = catalogData.find((item) => item.id === inspectId);
 
@@ -175,7 +176,7 @@ async function DashboardContent({ searchParams }: { searchParams: Promise<{ insp
       </details>
 
       {/* FEATURE 4: 500-Row Table with Server-Driven Inspection Links */}
-      <details className="accordion-section" open={selectedItem !== null}>
+      <details className="accordion-section" open={isCatalogOpen}>
         <summary className="accordion-header">
           Full Asset Catalog Table ({catalogData.length} Server-Rendered Rows)
         </summary>
@@ -223,7 +224,7 @@ async function DashboardContent({ searchParams }: { searchParams: Promise<{ insp
             <p><strong>Current Stock Level:</strong> {selectedItem.stock} units</p>
           </div>
 
-          <a href="?" style={{ textDecoration: 'none' }}>
+          <a href="/?catalog=open" style={{ textDecoration: 'none' }}>
             <button>Close Window</button>
           </a>
         </dialog>

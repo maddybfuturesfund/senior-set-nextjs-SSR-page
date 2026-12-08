@@ -1,0 +1,186 @@
+{
+  "timestamp": "2026-12-08T03:12:09.519Z",
+  "environment": "SSR Baseline",
+  "accessibility": [
+    {
+      "state": "Initial Page Load",
+      "violationsCount": 0,
+      "violations": []
+    },
+    {
+      "state": "Accordion 1 - Live Log Injected",
+      "violationsCount": 0,
+      "violations": []
+    },
+    {
+      "state": "Form Step 1 - Error State",
+      "violationsCount": 1,
+      "violations": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "description": "Ensure the order of headings is semantically correct",
+          "nodesAffected": 1,
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=playwright"
+        }
+      ]
+    },
+    {
+      "state": "Form Step 2 - Mounted",
+      "violationsCount": 2,
+      "violations": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "description": "Ensure the order of headings is semantically correct",
+          "nodesAffected": 1,
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=playwright"
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "description": "Ensure select element has an accessible name",
+          "nodesAffected": 1,
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/select-name?application=playwright"
+        }
+      ]
+    },
+    {
+      "state": "Accordion 3 - Activity Stream",
+      "violationsCount": 3,
+      "violations": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "description": "Ensure the order of headings is semantically correct",
+          "nodesAffected": 1,
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=playwright"
+        },
+        {
+          "id": "scrollable-region-focusable",
+          "impact": "serious",
+          "description": "Ensure elements that have scrollable content are accessible by keyboard in Safari",
+          "nodesAffected": 1,
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=playwright"
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "description": "Ensure select element has an accessible name",
+          "nodesAffected": 1,
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/select-name?application=playwright"
+        }
+      ]
+    },
+    {
+      "state": "Table - 500 Unvirtualized Rows Loaded",
+      "violationsCount": 3,
+      "violations": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "description": "Ensure the order of headings is semantically correct",
+          "nodesAffected": 1,
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=playwright"
+        },
+        {
+          "id": "scrollable-region-focusable",
+          "impact": "serious",
+          "description": "Ensure elements that have scrollable content are accessible by keyboard in Safari",
+          "nodesAffected": 1,
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=playwright"
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "description": "Ensure select element has an accessible name",
+          "nodesAffected": 1,
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/select-name?application=playwright"
+        }
+      ]
+    },
+    {
+      "state": "Modal - Active Inspection Dialog",
+      "violationsCount": 0,
+      "violations": []
+    }
+  ],
+  "performance": [
+    {
+      "milestone": "01_Initial_Page_Load",
+      "domNodes": 4585,
+      "durationMs": 681.72,
+      "jsHeapSizeMB": 13.64,
+      "clsScore": 0,
+      "rawMovement": 0,
+      "fcpMs": 620,
+      "lcpMs": 620,
+      "longTaskMs": 103
+    },
+    {
+      "milestone": "02_Accordion_1_Feed_Injection",
+      "domNodes": 4586,
+      "durationMs": 231.22,
+      "jsHeapSizeMB": 13.64,
+      "clsScore": 0,
+      "rawMovement": 0.0336,
+      "fcpMs": 620,
+      "lcpMs": 980,
+      "longTaskMs": 180
+    },
+    {
+      "milestone": "03_Form_Validation_Error_State",
+      "domNodes": 4587,
+      "durationMs": 163.36,
+      "jsHeapSizeMB": 13.64,
+      "clsScore": 0.0002,
+      "rawMovement": 0.0882,
+      "fcpMs": 620,
+      "lcpMs": 980,
+      "longTaskMs": 180
+    },
+    {
+      "milestone": "04_Form_Step_2_Mounted",
+      "domNodes": 4595,
+      "durationMs": 1225.62,
+      "jsHeapSizeMB": 13.64,
+      "clsScore": 0.004,
+      "rawMovement": 0.092,
+      "fcpMs": 620,
+      "lcpMs": 980,
+      "longTaskMs": 180
+    },
+    {
+      "milestone": "05_Activity_Stream_Expanded",
+      "domNodes": 4595,
+      "durationMs": 56.18,
+      "jsHeapSizeMB": 13.64,
+      "clsScore": 0.004,
+      "rawMovement": 0.092,
+      "fcpMs": 620,
+      "lcpMs": 980,
+      "longTaskMs": 180
+    },
+    {
+      "milestone": "06_Table_500_Rows_Mounted",
+      "domNodes": 4595,
+      "durationMs": 75.23,
+      "jsHeapSizeMB": 13.64,
+      "clsScore": 0.004,
+      "rawMovement": 0.092,
+      "fcpMs": 620,
+      "lcpMs": 980,
+      "longTaskMs": 180
+    },
+    {
+      "milestone": "07_Modal_Dialog_Opened",
+      "domNodes": 4602,
+      "durationMs": 1674.31,
+      "jsHeapSizeMB": 13.64,
+      "clsScore": 0,
+      "rawMovement": 0,
+      "fcpMs": 728,
+      "longTaskMs": 0
+    }
+  ]
+}
